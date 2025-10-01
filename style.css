@@ -1,0 +1,89 @@
+body {
+  height: 100vh;
+  display: grid;
+  place-content: center;
+}
+
+img {
+  max-width: 100%;
+  transition: 0.6s;
+  width: 200px;
+  top: 0;
+  position: relative;
+}
+
+.hover-box {
+  position: relative;
+  padding: 20px 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hover-box:hover > img {
+  transform: translateY(-10%);
+}
+
+.hover-box::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  border-radius: 100%;
+  transition: 0.6s;
+
+  transform: scaleY(0);
+  transform-origin: bottom;
+  z-index: -1;
+}
+
+.hover-box:hover::before {
+  transform: scaleY(1);
+}
+
+ul {
+  list-style-type: none;
+  display: flex;
+  gap: 1rem;
+}
+
+.active {
+  color: red;
+}
+
+.active::before {
+  content: "";
+  position: absolute;
+  transform: scaleX(1);
+  transform-origin: left;
+  left: 0;
+  height: 4px;
+  background-color: red;
+  bottom: -5px;
+  width: 100%;
+}
+
+a {
+  color: black;
+  text-decoration: none;
+  position: relative;
+}
+
+a::before {
+  content: "";
+  position: absolute;
+  background-color: red;
+  transform: scaleX(0);
+  transform-origin: left;
+  bottom: -5px;
+  height: 4px;
+  left: 0;
+  width: 100%;
+  transition: 0.5s;
+}
+
+a:hover::before {
+  transform: scaleX(1);
+}
